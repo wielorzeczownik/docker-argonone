@@ -5,6 +5,41 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.11](https://github.com/wielorzeczownik/docker-argonone/compare/v2.1.10...v2.1.11) - 2026-12-08
+
+### Documentation
+
+- Title-case project name ([c80d864](https://github.com/wielorzeczownik/docker-argonone/commit/c80d864400629d0a0d49fd67a610ea556ac1896e))
+- Link tech badges to their homepages ([0ac792c](https://github.com/wielorzeczownik/docker-argonone/commit/0ac792c5cb2a3b80cfc2264626d78ee1f24fdcbc))
+- Move logo above title and tidy badges ([4211ac5](https://github.com/wielorzeczownik/docker-argonone/commit/4211ac5a9f045fc10f82497417ba58ffe3d1df48))
+- Make contributing, security and issue forms friendlier (#190) ([3dc95c4](https://github.com/wielorzeczownik/docker-argonone/commit/3dc95c4df9f7e9b856e37cb179baf4d4d970013a))
+- Rewrite readme and switch to an svg logo (#183) ([d5e93f9](https://github.com/wielorzeczownik/docker-argonone/commit/d5e93f96dd67c9ac070c551cdfa526e1b61601a3))
+
+### Build System
+
+- Update image description labels (#184) ([74a1413](https://github.com/wielorzeczownik/docker-argonone/commit/74a141383737d4d6146e2970ad017f07f024abf8))
+
+### CI/CD
+
+- Run label and assign on pull_request now that pull_request_target is blocked (#199) ([8166a8d](https://github.com/wielorzeczownik/docker-argonone/commit/8166a8d01ad5480e76b738553a393b2613718877))
+- Update davidanson/markdownlint-cli2-action action to v25.1.0 (#194) ([45a4aa9](https://github.com/wielorzeczownik/docker-argonone/commit/45a4aa9a3781087bca3f2f315934bb6b11fe4455))
+- Update astral-sh/setup-uv action to v10.4.0 (#193) ([ce28d16](https://github.com/wielorzeczownik/docker-argonone/commit/ce28d16b7414c8f68bb80e0e8ed92dfc6c0f9646))
+- Update taiki-e/install-action action to v2.90.8 (#192) ([b357754](https://github.com/wielorzeczownik/docker-argonone/commit/b357754622da6e9030ef614cc1468764e5a9e869))
+- Update dependency astral-sh/uv to v0.13.10 (#191) ([8c9d9e0](https://github.com/wielorzeczownik/docker-argonone/commit/8c9d9e034b730b257e466610262959403da7f10e))
+- Update taiki-e/install-action action to v2.90.5 (#188) ([c6a5a2f](https://github.com/wielorzeczownik/docker-argonone/commit/c6a5a2fe222a176f7ecf4577427cc60885e418c3))
+- Update dependency astral-sh/uv to v0.13.9 (#187) ([3f6d8d4](https://github.com/wielorzeczownik/docker-argonone/commit/3f6d8d428969614ca3bc22a5ade66d47446217a1))
+- Update taiki-e/install-action action to v2.90.3 (#182) ([bd37178](https://github.com/wielorzeczownik/docker-argonone/commit/bd3717815422c612540ea7e42784350800310499))
+- Update docker/login-action action to v4.8.0 (#181) ([e23945a](https://github.com/wielorzeczownik/docker-argonone/commit/e23945a1a7e378cdf10982275f12cc4ddf834f03))
+- Update dependency prettier to v3.10.1 (#180) ([8600e66](https://github.com/wielorzeczownik/docker-argonone/commit/8600e6646c13a8e83ce9fefbc247d049871b533c))
+- Update softprops/action-gh-release action to v3.0.4 (#179) ([66baefb](https://github.com/wielorzeczownik/docker-argonone/commit/66baefbb812cb46b7b77a5f1a65a9b2dba213502))
+- Update dependency astral-sh/uv to v0.13.8 (#178) ([f1f0470](https://github.com/wielorzeczownik/docker-argonone/commit/f1f0470c8210b82484d34b2c4470c8a4dded8264))
+
+### Dependencies
+
+- Update ubuntu:26.04 docker digest to a8417de (#195) ([519a4d8](https://github.com/wielorzeczownik/docker-argonone/commit/519a4d8eb32d9eb86b0983718c4c0bf6acf8eb2e))
+- Lock file maintenance (#189) ([0aa1f50](https://github.com/wielorzeczownik/docker-argonone/commit/0aa1f50a3013b3d6a74095635da5abe75d4133b5))
+- Update dependency ruff to v0.17.6 (#186) ([4b195c9](https://github.com/wielorzeczownik/docker-argonone/commit/4b195c9247be8db52e483f872dae947244012cfe))
+
 ## [2.1.10](https://github.com/wielorzeczownik/docker-argonone/compare/v2.1.9...v2.1.10) - 2026-11-16
 
 ### CI/CD
