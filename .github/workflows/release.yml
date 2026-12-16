@@ -24,9 +24,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
-      pull-requests: write
-      issues: write
+      contents: write # release-please pushes the release branch and tag
+      pull-requests: write # open and merge the release PR
+      issues: write # release-please labels the release PR
     outputs:
       released: ${{ steps.urgent_release.outputs.release_created || steps.release.outputs.release_created }}
       tag: ${{ steps.urgent_release.outputs.tag_name || steps.release.outputs.tag_name }}
@@ -69,9 +69,9 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
-      packages: write
-      attestations: write
-      id-token: write
+      packages: write # push the image to GHCR
+      attestations: write # store the image attestation
+      id-token: write # sign the image attestation
     strategy:
       matrix:
         include:
@@ -161,7 +161,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # upload assets and publish the draft release
     steps:
       - name: Publish GitHub release
         shell: bash
