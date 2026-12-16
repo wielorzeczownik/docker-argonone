@@ -11,6 +11,10 @@ concurrency:
   group: drift
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   upstream:
     name: Drift

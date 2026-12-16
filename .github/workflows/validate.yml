@@ -16,6 +16,10 @@ env:
   # renovate: datasource=github-releases depName=astral-sh/uv
   UV_VERSION: 0.13.14
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   checks:
     name: Checks
