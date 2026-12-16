@@ -28,7 +28,7 @@ uv run --locked pytest tests/ -v
 
 shfmt --diff scripts/
 shellcheck scripts/*.sh
-actionlint
+jactionlint
 npx prettier --check .
 markdownlint-cli2 "**/*.md"
 
