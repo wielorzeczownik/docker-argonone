@@ -14,22 +14,26 @@ concurrency:
   group: release-master
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   release-please:
     name: Release PR
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
-      pull-requests: write
-      issues: write
+      contents: write # release-please pushes the release branch and tag
+      pull-requests: write # open and merge the release PR
+      issues: write # release-please labels the release PR
     outputs:
       released: ${{ steps.urgent_release.outputs.release_created || steps.release.outputs.release_created }}
       tag: ${{ steps.urgent_release.outputs.tag_name || steps.release.outputs.tag_name }}
       version: ${{ steps.urgent_release.outputs.version || steps.release.outputs.version }}
     steps:
       - name: Merge release PR
-        if: github.event_name == 'schedule'
+        if: ${{ github.event_name == 'schedule' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -42,7 +46,7 @@ jobs:
 
       - name: Merge release PR for an urgent fix
         id: urgent
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[SECURITY]')
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[SECURITY]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -51,7 +55,7 @@ jobs:
 
       - name: Release Please after the urgent merge
         id: urgent_release
-        if: steps.urgent.outcome == 'success'
+        if: ${{ steps.urgent.outcome == 'success' }}
         uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
 
   image:
@@ -65,9 +69,9 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
-      packages: write
-      attestations: write
-      id-token: write
+      packages: write # push the image to GHCR
+      attestations: write # store the image attestation
+      id-token: write # sign the image attestation
     strategy:
       matrix:
         include:
@@ -95,6 +99,8 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          cache-binary: false
 
       - name: Log in to Docker Hub
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -133,8 +139,6 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           annotations: ${{ steps.meta.outputs.annotations }}
-          cache-from: type=gha,scope=release-${{ matrix.variant }}
-          cache-to: type=gha,mode=max,scope=release-${{ matrix.variant }}
           provenance: true
           sbom: true
 
@@ -157,7 +161,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # upload assets and publish the draft release
     steps:
       - name: Publish GitHub release
         shell: bash
