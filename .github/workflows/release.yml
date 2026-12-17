@@ -21,7 +21,7 @@ defaults:
 jobs:
   release-please:
     name: Release PR
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write # release-please pushes the release branch and tag
@@ -65,7 +65,7 @@ jobs:
       deployment: false
     needs: release-please
     if: ${{ needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 45
     permissions:
       contents: read
@@ -158,7 +158,7 @@ jobs:
       - release-please
       - image
     if: ${{ needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write # upload assets and publish the draft release
