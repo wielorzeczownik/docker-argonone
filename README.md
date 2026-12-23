@@ -45,13 +45,13 @@ docker run -d --name argonone --restart unless-stopped \
   wielorzeczownik/argonone:latest
 ```
 
-For Docker Compose, also grab [docker-compose.example.yml](docker-compose.example.yml), save it as `docker-compose.yml` and run `docker compose up -d`.
+For Docker Compose, also grab [compose.example.yaml](compose.example.yaml), save it as `compose.yaml` and run `docker compose up -d`.
 
 On the Raspberry Pi 5 the GPIO lines sit on the RP1 chip, so pass `/dev/gpiochip4` instead of `/dev/gpiochip0`. The image detects the board on its own.
 
 ### Power button
 
-Use [docker-compose.systemd.example.yml](docker-compose.systemd.example.yml), or add `--privileged` to the command above and change the tag to `:systemd`.
+Use [compose.systemd.example.yaml](compose.systemd.example.yaml), or add `--privileged` to the command above and change the tag to `:systemd`.
 
 ## Configuration
 
